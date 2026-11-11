@@ -41,7 +41,6 @@
         };
 
         external_directory = {
-          "*" = "ask";
           "/nix/store/*" = "allow";
           "/nix/store/?" = "deny";
           "/etc/nix/**" = "deny";
@@ -78,6 +77,7 @@
           # System and processes
           "date *" = "allow";
           "free *" = "allow";
+          "lsof *" = "allow";
           "uname *" = "allow";
           "whoami" = "allow";
           "id *" = "allow";
