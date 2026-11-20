@@ -12,9 +12,28 @@
   ];
 
   config = lib.mkIf config.dotfiles.ai.enable {
+    programs.fish.shellAbbrs = {
+      oc = "opencode";
+      occ = "opencode --continue";
+    };
+
     programs.opencode = {
       enable = true;
       mutableSettings = true;
+
+      package =
+        let
+          wrappedOpencode = pkgs.writeShellScriptBin "opencode" ''
+            export ANTHROPIC_API_KEY="$(cat ${config.secrets.anthropic_api_key})"
+            export OPENAI_API_KEY="$(cat ${config.secrets.openai_api_key})"
+            export GOOGLE_GENERATIVE_AI_API_KEY="$(cat ${config.secrets.google_generative_ai_api_key})"
+            ${config.dotfiles.ai.mcp.secretEnvExports}
+
+            exec ${pkgs.opencode}/bin/opencode "$@"
+          '';
+        in
+        # Home Manager needs the version to recognize v2 CLI configuration support
+        wrappedOpencode.overrideAttrs { inherit (pkgs.opencode) version; };
 
       context = lib.concatStringsSep "\n" [
         (builtins.readFile ../system-prompt.md)
@@ -54,25 +73,6 @@
           sound = false;
         };
       };
-
-      package =
-        let
-          wrappedOpencode = pkgs.writeShellScriptBin "opencode" ''
-            export ANTHROPIC_API_KEY="$(cat ${config.secrets.anthropic_api_key})"
-            export OPENAI_API_KEY="$(cat ${config.secrets.openai_api_key})"
-            export GOOGLE_GENERATIVE_AI_API_KEY="$(cat ${config.secrets.google_generative_ai_api_key})"
-            ${config.dotfiles.ai.mcp.secretEnvExports}
-
-            exec ${pkgs.opencode}/bin/opencode "$@"
-          '';
-        in
-        # Home Manager needs the version to recognize v2 CLI configuration support
-        wrappedOpencode.overrideAttrs { inherit (pkgs.opencode) version; };
-    };
-
-    programs.fish.shellAbbrs = {
-      oc = "opencode";
-      occ = "opencode --continue";
     };
 
     programs.opencode.settings.mcp =

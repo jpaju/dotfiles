@@ -16,6 +16,19 @@
     programs.omp = {
       enable = true;
 
+      package = pkgs.writeShellScriptBin "omp" ''
+        export HERDR_AGENT=omp # Herdr doesn't recognize Nix-installed omp without this
+        export OMP_COMPACT_MODE=compact
+
+        export ANTHROPIC_API_KEY="$(cat ${config.secrets.anthropic_api_key})"
+        export OPENAI_API_KEY="$(cat ${config.secrets.openai_api_key})"
+        export GEMINI_API_KEY="$(cat ${config.secrets.google_generative_ai_api_key})"
+        export GOOGLE_API_KEY="$GEMINI_API_KEY"
+        ${config.dotfiles.ai.mcp.secretEnvExports}
+
+        exec ${pkgs.omp}/bin/omp "$@"
+      '';
+
       settings = {
         setupVersion = 2;
         theme.dark = "dark-catppuccin";
@@ -44,19 +57,6 @@
           "deepseek"
         ];
       };
-
-      package = pkgs.writeShellScriptBin "omp" ''
-        export HERDR_AGENT=omp # Herdr doesn't recognize Nix-installed omp without this
-        export OMP_COMPACT_MODE=compact
-
-        export ANTHROPIC_API_KEY="$(cat ${config.secrets.anthropic_api_key})"
-        export OPENAI_API_KEY="$(cat ${config.secrets.openai_api_key})"
-        export GEMINI_API_KEY="$(cat ${config.secrets.google_generative_ai_api_key})"
-        export GOOGLE_API_KEY="$GEMINI_API_KEY"
-        ${config.dotfiles.ai.mcp.secretEnvExports}
-
-        exec ${pkgs.omp}/bin/omp "$@"
-      '';
     };
 
     home.file.".omp/agent/mcp.json".force = true;
