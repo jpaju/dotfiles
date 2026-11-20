@@ -610,6 +610,8 @@
         "atlassian*_fetch*" = "allow";
         "atlassian*_atlassianUserInfo" = "allow";
 
+        "glean_*" = "ask";
+
         "linear_*" = "ask";
         "linear_get*" = "allow";
         "linear_list*" = "allow";
