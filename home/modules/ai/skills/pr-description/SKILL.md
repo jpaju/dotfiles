@@ -42,6 +42,7 @@ End the PR body with `Part of <ticket-link-url>` when a related ticket is availa
 
 - Each bullet should explain *what changed* and *why*, not implementation details
 - Describe the purpose of each change, not its internal contents or structure
+- Never mention what’s out of scope or what stayed the same unless the user explicitly asks.
 - Prefer round numbers and general terms over exact counts and parenthetical elaborations
 - Don't mention specific function names, unless specifically asked. Class names are acceptable when they add clarity
 - Don't mention test changes, import cleanups, or other mechanical follow-ups unless they represent a meaningful shift in testing strategy
