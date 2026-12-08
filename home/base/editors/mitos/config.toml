@@ -52,15 +52,8 @@ left = [
   "file-name",
   "file-modification-indicator",
   "read-only-indicator",
-  "separator",
 ]
-right = [
-  "search-position",
-  "selections",
-  "position",
-  "file-encoding",
-  "file-indent-style",
-]
+right = ["search-position", "selections", "position", "file-encoding"]
 separator = "|"
 mode.color = true
 mode.normal = "NORMAL"

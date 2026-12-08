@@ -327,11 +327,11 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1794485157,
-        "narHash": "sha256-LCbkHgezd01JbM5/yc5OHES1gmt1SV+7j6+C0FaU8Kw=",
+        "lastModified": 1796290516,
+        "narHash": "sha256-RxBLzE8A7Qr1Z8NMIecB6POa/sDWJDnzJ7xAPusBTEQ=",
         "owner": "mitos-editor",
         "repo": "mitos",
-        "rev": "45b648e4241487edbc2fd95140e6f1309ff2973b",
+        "rev": "14b462f5cbdbdc61f6fa8ff92eceabac89d6d7bf",
         "type": "github"
       },
       "original": {
@@ -524,11 +524,11 @@
     },
     "nixpkgs_7": {
       "locked": {
-        "lastModified": 1795085501,
-        "narHash": "sha256-S5keGWzaKpuXo9MNoIC2FfTIuTyTnx8P4NhYJMEsTLI=",
+        "lastModified": 1790185690,
+        "narHash": "sha256-xJ+X4hBtOcAFGBOe5nAMyMUeF9foJBmIOu3NjBqBycU=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "0bb8272318b4ca41bf0edc6224df3e3e3046b70d",
+        "rev": "4975466d324710c576dc11ad614684e6bd8cad8e",
         "type": "github"
       },
       "original": {
