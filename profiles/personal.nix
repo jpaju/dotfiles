@@ -9,6 +9,12 @@
       "zen"
     ];
 
+    multiplexers = [
+      "herdr"
+      "rex"
+      "zellij"
+    ];
+
     # Utilities
     _1password.enable = true;
     ai.enable = true;

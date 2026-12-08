@@ -8,7 +8,7 @@
   # NOTE (6.11.2026) No native edit scrollback in editor in Rex
   # NOTE Catppuccin theme needs to imported manually: Import Theme > ~/.config/ghostty/themes/catppuccin-macchiato
 
-  config = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+  config = lib.mkIf (builtins.elem "rex" config.dotfiles.multiplexers && pkgs.stdenv.hostPlatform.isDarwin) {
     targets.darwin.defaults."com.superlogical.rex" = {
       "Workspace.paneDensity" = "compact";
       "Workspace.animationStyle" = "snappy";

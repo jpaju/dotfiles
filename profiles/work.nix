@@ -5,6 +5,11 @@
   dotfiles = {
     browsers = [ "google-chrome" ];
 
+    multiplexers = [
+      "herdr"
+      "zellij"
+    ];
+
     # Utilities
     _1password.enable = true;
     ai.enable = true;

@@ -7,6 +7,18 @@
       description = "List of browser cask names to install via Homebrew";
     };
 
+    multiplexers = lib.mkOption {
+      type = lib.types.listOf (
+        lib.types.enum [
+          "herdr"
+          "rex"
+          "zellij"
+        ]
+      );
+      default = [ ];
+      description = "List of terminal multiplexers to enable";
+    };
+
     # AI
     ai.enable = lib.mkEnableOption "AI coding tools";
     ai.work-mcps.enable = lib.mkEnableOption "Work-specific MCPs";
