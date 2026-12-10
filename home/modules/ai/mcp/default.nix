@@ -28,6 +28,15 @@ let
         default = [ ];
         description = "OAuth scopes to request";
       };
+
+      authServerMetadataUrl = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        description = ''
+          Authorization server metadata URL, overriding the one the MCP server advertises.
+          Only rendered for harnesses that support overriding it.
+        '';
+      };
     };
   };
 

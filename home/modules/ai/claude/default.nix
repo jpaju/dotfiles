@@ -63,6 +63,9 @@
           }
           // lib.optionalAttrs (oauthClient.scopes != [ ]) {
             scopes = lib.concatStringsSep " " oauthClient.scopes;
+          }
+          // lib.optionalAttrs (oauthClient.authServerMetadataUrl != null) {
+            inherit (oauthClient) authServerMetadataUrl;
           };
 
         toClaudeMcpServer =
