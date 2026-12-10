@@ -75,7 +75,7 @@
       };
     };
 
-    programs.opencode.settings.mcp =
+    programs.opencode.settings.mcp.servers =
       let
         envReference = name: "{env:${name}}";
 
@@ -92,18 +92,22 @@
         oauth =
           oauthClient:
           {
-            inherit (oauthClient) clientId;
-            redirectUri = "http://localhost:${toString oauthClient.callbackPort}/callback";
+            client_id = oauthClient.clientId;
+            redirect_uri = "http://localhost:${toString oauthClient.callbackPort}/callback";
           }
           // lib.optionalAttrs (oauthClient.scopes != [ ]) {
             scope = lib.concatStringsSep "," oauthClient.scopes;
+          }
+          // lib.optionalAttrs (oauthClient.authServerMetadataUrl != null) {
+            auth_server_metadata_url = oauthClient.authServerMetadataUrl;
           };
 
         toOpencodeMcpServer =
           _: server:
           {
             type = "remote";
-            inherit (server) url enabled;
+            inherit (server) url;
+            disabled = !server.enabled;
           }
           // lib.optionalAttrs (headers server != { }) { headers = headers server; }
           // lib.optionalAttrs (server.oauth != null) { oauth = oauth server.oauth; }
