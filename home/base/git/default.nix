@@ -6,8 +6,11 @@
     ./lazygit.nix
   ];
 
-  programs.git.enable = true;
-  programs.git.signing.format = "openpgp";
+  programs.git = {
+    enable = true;
+    signing.format = "openpgp";
+    ignores = [ ".worktrees/" ];
+  };
 
   home.file.".gitconfig".source = ./.gitconfig;
 
