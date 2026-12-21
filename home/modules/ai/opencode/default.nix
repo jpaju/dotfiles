@@ -58,16 +58,15 @@
       cli = {
         theme.name = "catppuccin";
         animations = true;
+
         session = {
           scrollbar = true;
           verbosity = "medium";
           grouping = "none";
         };
-        tabs = {
-          mode = "on";
-          scope = "cwd";
-          layout = "horizontal";
-        };
+
+        tabs.mode = "off";
+
         attention = {
           notifications = false;
           sound = false;
