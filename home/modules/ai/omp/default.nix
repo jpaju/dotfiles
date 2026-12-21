@@ -13,6 +13,11 @@
   ];
 
   config = lib.mkIf config.dotfiles.ai.enable {
+    programs.fish.shellAbbrs = {
+      ompc = "omp --continue";
+      ompr = "omp --resume";
+    };
+
     programs.omp = {
       enable = true;
 
