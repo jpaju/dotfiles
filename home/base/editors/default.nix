@@ -14,7 +14,7 @@
   };
 
   home.sessionVariables = {
-    EDITOR = "hx";
+    EDITOR = "ms";
     VISUAL = "$EDITOR";
   };
 
