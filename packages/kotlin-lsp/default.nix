@@ -9,11 +9,11 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "kotlin-lsp";
-  version = "271.3588.0";
+  version = "271.4960.0";
 
   src = fetchzip {
     url = "https://download.jetbrains.com/language-server/kotlin-server/${finalAttrs.version}/kotlin-server-${finalAttrs.version}-aarch64.sit";
-    hash = "sha256-kFzXsT+/r8pEBTZLPbOCuYEw1LNcVlFDvGdS7c1mTa8=";
+    hash = "sha256-qeSRLAAXI1lDxIFkQMr6PlwGPENuB9EOwZB4Aha1aN4=";
     extension = "zip";
   };
 
