@@ -21,6 +21,7 @@ in
       grill-me = ./grill-me;
       handoff = ./handoff;
       nix = ./nix;
+      research = ./research;
       sqlite = ./sqlite;
       tdd = ./tdd;
     }
