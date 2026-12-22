@@ -40,6 +40,14 @@ Examples:
 | `jpaju/outbox-tracing`               | `jpaju/diagnose-outbox-slowdown`       |
 | `jpaju/revert-live-config-update`    | `jpaju/restore-prod-deployments`       |
 
+## Worktrees
+
+Worktrees go in `.worktrees/` inside the main checkout. Prefer reusing long-lived ones, as they keep dependencies and build caches around.
+
+- Detached HEAD means no ongoing work. A worktree on a branch may be free as well, so check its state before creating a new one
+- Remove worktrees you created once their work is done
+- Remove worktrees that are clearly abandoned and mention it. Ask when unsure, and always before removing anything unpushed or unmerged
+
 ## Avoid
 
 - Ticket references in commit messages and branch names
