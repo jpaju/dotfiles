@@ -18,6 +18,7 @@ in
     dotfiles.ai.skills = {
       development-principles = ./development-principles;
       git = ./git;
+      grill-me = ./grill-me;
       handoff = ./handoff;
       nix = ./nix;
       sqlite = ./sqlite;
