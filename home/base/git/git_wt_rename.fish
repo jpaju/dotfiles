@@ -116,8 +116,8 @@ function rename_multiplexer_tab -a tab_name
             zellij action rename-tab $tab_name
         case rex
             set -l rex_bin "$REX_BIN_DIR/rex"
-            set -l window_id ($rex_bin block inspect --session $REX_SESSION $REX_BLOCK --json | jq -r .block.window_id)
-            and $rex_bin window rename --session $REX_SESSION $window_id $tab_name >/dev/null
+            set -l window_id ($rex_bin block inspect --session $REX_BLOCK $REX_BLOCK --json | jq -r .block.window_id)
+            and $rex_bin window rename --session $REX_BLOCK $window_id $tab_name >/dev/null
     end
 end
 
@@ -126,7 +126,7 @@ function current_multiplexer
         echo herdr
     else if set -q ZELLIJ
         echo zellij
-    else if set -q REX_SESSION
+    else if set -q REX_BLOCK
         echo rex
     end
 end

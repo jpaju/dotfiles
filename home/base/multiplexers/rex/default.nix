@@ -61,7 +61,7 @@
     # Installs Rex agent skill and hooks for all detected agents
     home.activation.setupRex =
       let
-        rexCLI = "/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex";
+        rexCLI = "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex";
       in
       lib.hm.dag.entryAfter [ "linkGeneration" ] ''
         if [ ! -x "${rexCLI}" ]; then

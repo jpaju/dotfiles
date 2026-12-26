@@ -159,15 +159,15 @@ function _whichpane_herdr_context
     return 1
 end
 
-# Rex sets the session and pane IDs in the environment of every process in a pane.
+# Rex sets the pane ID in the environment of every process in a pane. It also identifies the session.
 # The rex CLI is not always on PATH, so it is taken from the server's command line.
 function _whichpane_rex_context --argument-names pid server_cmd
     type --query jq; or return 1
 
     set --local rex_bin (string match --regex '^(.*/rex) server run' -- "$server_cmd")[2]
     set --local env_line (ps -E -p $pid 2>/dev/null)
-    set --local session (string match --regex 'REX_SESSION=(\S+)' -- "$env_line")[2]
     set --local block (string match --regex 'REX_BLOCK=(\S+)' -- "$env_line")[2]
+    set --local session $block
     test -n "$rex_bin" -a -n "$session" -a -n "$block"; or return 1
 
     set --local details ($rex_bin window ls --session $session --json 2>/dev/null | jq -r --arg block $block '

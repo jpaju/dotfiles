@@ -26,7 +26,7 @@ function open_paths_in_editor
 
     set -l command ":$action -- "(string join ' ' -- $quoted_paths)
 
-    if set -q REX_SESSION
+    if set -q REX_BLOCK
         set -l rex_bin "$REX_BIN_DIR/rex"
 
         $rex_bin send-key --block $EDITOR_ORIGIN_PANE_ID escape

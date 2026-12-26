@@ -6,7 +6,7 @@ function open_popup
         herdr_popup $tool $args
     else if set -q ZELLIJ
         zellij_popup $tool $args
-    else if set -q REX_SESSION
+    else if set -q REX_BLOCK
         rex_popup $tool $args
     end
 end
@@ -44,7 +44,7 @@ function rex_popup
     or return 1
 
     # Rex focuses another pane when the popup closes, so focus the editor pane after command finishes
-    set -l focus_editor (string escape -- "$REX_BIN_DIR/rex") focus --session $REX_SESSION $REX_BLOCK
+    set -l focus_editor (string escape -- "$REX_BIN_DIR/rex") focus --session $REX_BLOCK $REX_BLOCK
     set command "set -x EDITOR_ORIGIN_PANE_ID $REX_BLOCK; $command; $focus_editor"
 
     set -l bounds '[0.02, 0.04, 0.96, 0.96]'
@@ -67,7 +67,7 @@ function rex_popup
             }
         }')
 
-    "$REX_BIN_DIR/rex" api call --session "$REX_SESSION" session.new_layer "$request" >/dev/null
+    "$REX_BIN_DIR/rex" api call --session "$REX_BLOCK" session.new_layer "$request" >/dev/null
 end
 
 function popup_size --argument-names tool
