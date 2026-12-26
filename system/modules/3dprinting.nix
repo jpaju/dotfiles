@@ -5,6 +5,7 @@
       homebrew.casks = [
         "ultimaker-cura"
         "orcaslicer"
+        "prusaslicer"
       ];
     })
     (lib.mkIf config.dotfiles._3dprinting.cad.enable {
