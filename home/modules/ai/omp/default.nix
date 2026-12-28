@@ -40,7 +40,7 @@
         symbolPreset = "nerd";
         hideThinkingBlock = true;
 
-        modelRoles.default = "openai/gpt-6.2-sol:high";
+        modelRoles.default = "anthropic/claude-opus-5-6";
 
         tools.approvalMode = "yolo";
 
