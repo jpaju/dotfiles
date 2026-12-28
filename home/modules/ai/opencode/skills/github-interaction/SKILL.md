@@ -118,12 +118,14 @@ Default mode returns submitted/public inline comments only.
 ### Create a PR
 
 ```
-gh pr create --title "..." --body "$(cat <<'EOF'
+gh pr create --draft --title "..." --body "$(cat <<'EOF'
 ## Summary
 ...
 EOF
 )"
 ```
+
+Open PRs as drafts (`--draft`) unless the user explicitly instructs otherwise.
 
 Do not specify `--base` — `gh` defaults to the repo's default branch. Only set `--base` explicitly when targeting a non-default branch (e.g. stacked diffs). If unclear, ask the user.
 
