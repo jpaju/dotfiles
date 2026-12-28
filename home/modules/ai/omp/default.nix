@@ -25,6 +25,9 @@
         export HERDR_AGENT=omp # Herdr doesn't recognize Nix-installed omp without this
         export OMP_COMPACT_MODE=compact
 
+        # Needed for OAuth to work with DoorDash's agent gateway 
+        export BUN_OPTIONS="--user-agent=omp"
+
         export ANTHROPIC_API_KEY="$(cat ${config.secrets.anthropic_api_key})"
         export OPENAI_API_KEY="$(cat ${config.secrets.openai_api_key})"
         export GEMINI_API_KEY="$(cat ${config.secrets.google_generative_ai_api_key})"
