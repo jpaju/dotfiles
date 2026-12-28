@@ -23,6 +23,7 @@ in
       nix = ./nix;
       research = ./research;
       sqlite = ./sqlite;
+      ticket-writing = ./ticket-writing;
       writing = ./writing;
     }
     // lib.optionalAttrs config.dotfiles.github.enable {
@@ -44,7 +45,6 @@ in
     }
     // lib.optionalAttrs config.dotfiles.wolt-tools.enable {
       jira-interaction = ./jira-interaction;
-      ticket-writing = ./ticket-writing;
     };
 
     # ~/.agents/skills is read by OpenCode, Codex and omp. Skills are linked one by one so other tools can add their own

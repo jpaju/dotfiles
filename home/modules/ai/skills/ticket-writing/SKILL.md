@@ -1,6 +1,6 @@
 ---
 name: ticket-writing
-description: Help think through work and write well-scoped tickets through conversation
+description: Always load when planning, breaking down, writing or reviewing tickets, including issues, epics, stories, tasks and bug reports
 ---
 
 # Ticket writing guide
