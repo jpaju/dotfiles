@@ -1,6 +1,6 @@
 # Opens paths in the editor pane that started the picker popup.
 # Types `:<action> -- '<path>'...` into that pane and presses Enter, like a user would.
-# This depends on Helix's command mode, so it works with Helix and Mitos (a Helix fork).
+# This depends on Mitos's command mode.
 #
 # Supported multiplexers:
 # - rex: sends keys to the pane in $EDITOR_ORIGIN_PANE_ID, which open_popup sets

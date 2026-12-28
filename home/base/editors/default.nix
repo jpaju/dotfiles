@@ -1,7 +1,6 @@
 { pkgs, ... }:
 {
   imports = [
-    ./helix
     ./mitos
   ];
 
@@ -20,7 +19,6 @@
 
   home.packages = with pkgs; [
     actions-languageserver # GitHub actions
-    simple-completion-language-server # Snippets
     typos-lsp # Spellchecking
     fish-lsp # Fish
     bash-language-server # Bash

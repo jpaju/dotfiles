@@ -14,8 +14,8 @@ This is my personal dotfiles repository. The files are managed with [nix-darwin]
 
    ```bash
    sudo nix run nix-darwin -- switch --flake ~/dotfiles \
-     --option extra-substituters "https://nix-community.cachix.org https://helix.cachix.org" \
-     --option extra-trusted-public-keys "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= helix.cachix.org-1:ejp9KQpR1FBI2onstMQ34yogDm4OgU2ru6lIwPvuCVs="
+     --option extra-substituters "https://nix-community.cachix.org" \
+     --option extra-trusted-public-keys "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
    ```
 
 5. Configure sops-nix to manage secrets by configuring the private key.

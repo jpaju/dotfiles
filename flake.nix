@@ -20,7 +20,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    helix.url = "github:gj1118/helix/master";
     mitos.url = "github:mitos-editor/mitos/main";
 
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
