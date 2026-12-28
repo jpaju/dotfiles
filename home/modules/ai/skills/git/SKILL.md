@@ -53,3 +53,4 @@ Worktrees go in `.worktrees/` inside the main checkout. Prefer reusing long-live
 - Ticket references in commit messages and branch names
 - Mentioning commit hashes in responses, unless the user asks for them
 - Creating new worktrees, unless the user asks for them
+- Fix or revert commits for changes that only exist locally. Keep the history clean instead
