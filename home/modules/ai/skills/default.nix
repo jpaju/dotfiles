@@ -26,7 +26,7 @@ in
     }
     // lib.optionalAttrs config.dotfiles.github.enable {
       github-interaction = ./github-interaction;
-      pr-description = ./pr-description;
+      pr-writing = ./pr-writing;
     }
     // lib.optionalAttrs config.dotfiles.google.enable {
       google-workspace = ./google-workspace;

@@ -1,5 +1,5 @@
 ---
-name: pr-description
+name: pr-writing
 description: Always load when writing or reviewing PR titles and descriptions
 ---
 
