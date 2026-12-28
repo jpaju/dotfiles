@@ -1,12 +1,7 @@
-{
-  config,
-  lib,
-  ...
-}:
+{ config, lib, ... }:
 {
   config = lib.mkIf config.dotfiles.ai.enable {
-    programs.opencode.settings.mcp.javadoc = {
-      type = "remote";
+    dotfiles.ai.mcp.servers.javadoc = {
       url = "https://www.javadocs.dev/mcp";
       enabled = false;
     };
