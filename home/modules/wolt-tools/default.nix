@@ -12,18 +12,9 @@
       shellAbbrs.asso = "aws-sso-configurator";
     };
 
-    home.packages =
-      let
-        jiraWrapped = pkgs.writeShellScriptBin "jira" ''
-          export JIRA_API_TOKEN="$(cat ${config.secrets.jira_api_token})"
-          exec ${pkgs.jira-cli-go}/bin/jira "$@"
-        '';
-      in
-      with pkgs;
-      [
-        gnupg
-        jiraWrapped
-        vault
-      ];
+    home.packages = with pkgs; [
+      gnupg
+      vault
+    ];
   };
 }

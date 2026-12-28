@@ -60,12 +60,6 @@
       readOnly = false;
     };
 
-    jira_api_token = lib.mkOption {
-      type = lib.types.str;
-      description = "Path to the Jira API token file";
-      readOnly = false;
-    };
-
     hass_server = lib.mkOption {
       type = lib.types.str;
       description = "Path to the Home Assistant server URL file";

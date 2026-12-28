@@ -28,9 +28,6 @@
       // lib.optionalAttrs config.dotfiles.ai.work-mcps.enable {
         rootly_api_key = { };
       }
-      // lib.optionalAttrs config.dotfiles.wolt-tools.enable {
-        jira_api_token = { };
-      }
       // lib.optionalAttrs config.dotfiles.home-automation.enable {
         hass_server = { };
         hass_token = { };
@@ -49,9 +46,6 @@
       }
       // lib.optionalAttrs config.dotfiles.ai.work-mcps.enable {
         rootly_api_key = config.sops.secrets.rootly_api_key.path;
-      }
-      // lib.optionalAttrs config.dotfiles.wolt-tools.enable {
-        jira_api_token = config.sops.secrets.jira_api_token.path;
       }
       // lib.optionalAttrs config.dotfiles.home-automation.enable {
         hass_server = config.sops.secrets.hass_server.path;

@@ -594,12 +594,6 @@
           "vault policy read *" = "allow";
           "vault status *" = "allow";
           "vault token capabilities *" = "allow";
-        }
-        // lib.optionalAttrs config.dotfiles.ai.work-mcps.enable {
-          "jira issue list *" = "allow";
-          "jira issue view *" = "allow";
-          "jira epic list *" = "allow";
-          "jira me *" = "allow";
         };
       }
       // lib.optionalAttrs config.dotfiles.ai.work-mcps.enable {

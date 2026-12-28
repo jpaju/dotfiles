@@ -42,9 +42,6 @@ in
     }
     // lib.optionalAttrs config.dotfiles.snowflake.enable {
       snowflake = ./snowflake;
-    }
-    // lib.optionalAttrs config.dotfiles.wolt-tools.enable {
-      jira-interaction = ./jira-interaction;
     };
 
     # ~/.agents/skills is read by OpenCode, Codex and omp. Skills are linked one by one so other tools can add their own
