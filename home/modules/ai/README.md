@@ -1,33 +1,45 @@
 # AI harnesses
 
-## Goal
+AI configuration is defined once and shared across Claude Code, Codex, OpenCode and oh-my-pi (omp). This makes it easy to try out different harnesses.
 
-Define AI configuration once and share it across all harnesses: Claude Code, Codex, OpenCode and oh-my-pi (omp).
+## How it works
 
-## Approach
+Shared configuration is exposed as Nix options under `dotfiles.ai`. Any module can add to them, and each harness module reads from them. Harnesses don't need to know about each other, and adding a new one doesn't require touching the shared definitions.
 
-- Shared definitions live in one place, in our own format
-- Each harness module renders the shared definitions into its own config format
-- The system prompt is shared from `system-prompt.md`. A harness can add its own instructions in its module's `<harness>-system-prompt.md`, which are appended to the shared prompt
-- Secrets are declared next to what needs them, and all harnesses pick them up automatically
+### MCP servers
 
-## Status
+`dotfiles.ai.mcp.servers` describes remote MCP servers in a harness-neutral format: URL, headers, bearer token and OAuth client. Each harness module translates it into its own config format.
 
-| Topic       | Status                                                       |
-| ----------- | ------------------------------------------------------------ |
-| MCPs        | In progress: Claude and OpenCode done, Codex verifying       |
-| Skills      | In progress: Claude, OpenCode and omp done, Codex has issues |
-| Commands    | Done: Claude, OpenCode and omp. Codex has no custom commands |
-| Permissions | Not started                                                  |
+We use our own format because harnesses name the same settings differently and use different syntax for env vars in headers. Home Manager's shared MCP integration doesn't handle the latter.
 
-## Decisions and limitations
+### Secrets
 
-- Home Manager's native MCP integration was tried and dropped: harnesses use different env var syntax in headers
-- Claude can't disable individual MCP servers, so all servers are enabled there
-- Codex can't enable MCP servers interactively within a session, so all servers are enabled there
-- Some skills are worded around OpenCode's bash permission allowlist. Revisit them when permissions are shared
+Secrets must not end up in the Nix store, so servers only refer to them by env var name. Two Nix options make the values available to the harnesses: `dotfiles.ai.mcp.secretEnv` and `dotfiles.ai.mcp.secretEnvExports`.
 
-## Way of working
+An MCP server and the secrets it needs are defined in one place:
 
-- One step at a time, verify each harness before moving on
-- OpenCode is migrated last, as it is the main harness
+```nix
+dotfiles.ai.mcp = {
+  servers.example = {
+    url = "https://mcp.example.com/mcp";
+    bearerTokenEnv = "EXAMPLE_API_KEY";
+  };
+
+  secretEnv.EXAMPLE_API_KEY = config.secrets.example_api_key;
+};
+```
+
+Every harness picks them up automatically by including `secretEnvExports` in its wrapper script:
+
+```nix
+pkgs.writeShellScriptBin "harness" ''
+  ${config.dotfiles.ai.mcp.secretEnvExports}
+  exec ${pkgs.harness}/bin/harness "$@"
+'';
+```
+
+## Limitations
+
+- Servers with `enabled = false` are only disabled in OpenCode. Other harnesses enable all of them
+- `oauth.authServerMetadataUrl` only takes effect in Claude Code and OpenCode
+- Codex doesn't support custom commands
