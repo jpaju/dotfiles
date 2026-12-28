@@ -3,3 +3,6 @@
 Desktop.ini
 .Spotlight-V100
 .Trashes
+
+# Git worktrees
+.worktrees/
