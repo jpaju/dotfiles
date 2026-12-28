@@ -23,7 +23,6 @@ in
       nix = ./nix;
       research = ./research;
       sqlite = ./sqlite;
-      tdd = ./tdd;
     }
     // lib.optionalAttrs config.dotfiles.github.enable {
       github-interaction = ./github-interaction;

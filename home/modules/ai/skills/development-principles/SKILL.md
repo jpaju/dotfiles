@@ -26,7 +26,6 @@ General principles for software development. Not rigid rules or a sequential pro
 - Build scaffolding first, then fill in logic incrementally
 - Apply top-down iteratively. When extending existing functionality, step back to the high level before diving into details
 - Verify each step works before moving to the next
-- Default to test-driven development. Write tests first, then implement. In codebases where tests are not feasible or require disproportionate effort, investigate first before skipping. Exceptions should be rare
 
 ## Code
 
