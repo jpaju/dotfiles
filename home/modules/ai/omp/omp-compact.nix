@@ -8,8 +8,8 @@ let
   ompCompact = pkgs.fetchFromGitHub {
     owner = "arksdev";
     repo = "omp-compact";
-    rev = "v2.5.3";
-    hash = "sha256-qlrgKUAaGWR4kLVXpEI4bYQOoBVpTxbJtKyO2dwoGSA=";
+    rev = "v3.0.2";
+    hash = "sha256-hWpSXGL2X2ke8P6B6BVGNtp0J92pxugpjadfpGJOWWU=";
   };
 in
 {
